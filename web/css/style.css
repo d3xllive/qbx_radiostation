@@ -1,0 +1,1584 @@
+/* ==========================================================================
+   TGIANN Store Official Palette - Clean Dark & Mint Green Studio Theme
+   ========================================================================== */
+
+:root {
+    --bg-page: transparent;
+    --bg-modal: #151515;
+    --bg-header: #181818;
+    --bg-card: #1c1c1c;
+    --bg-card-inner: #121212;
+    --bg-button: #242424;
+    --bg-button-hover: #2e2e2e;
+    --bg-input: #0e0e0e;
+
+    --border-main: rgba(54, 255, 159, 0.35);
+    --border-card: rgba(255, 255, 255, 0.08);
+    --border-input: rgba(255, 255, 255, 0.12);
+
+    --tg-mint: #36FF9F;
+    --tg-mint-hover: #2ee68e;
+    --tg-cyan: #36F2FF;
+    --tg-yellow: #FFDD55;
+    --tg-orange: #FF9255;
+    --tg-red: #D53B3B;
+
+    --text-white: #ffffff;
+    --text-main: rgba(255, 255, 255, 0.9);
+    --text-muted: rgba(255, 255, 255, 0.7);
+    --text-dim: rgba(255, 255, 255, 0.45);
+
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    outline: none;
+}
+
+html,
+body {
+    background: transparent !important;
+    background-color: transparent !important;
+    font-family: var(--font-ui);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==================== GİZLİ OYNATICI (EKRANDA GÖRÜNMEZ) ==================== */
+#hidden-player-container {
+    position: fixed !important;
+    top: -99999px !important;
+    left: -99999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+    overflow: hidden !important;
+    z-index: -99999 !important;
+}
+
+#yt-player {
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    display: block !important;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--tg-mint);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.text-mint { color: var(--tg-mint) !important; }
+.text-cyan { color: var(--tg-cyan) !important; }
+.text-yellow { color: var(--tg-yellow) !important; }
+.text-dim { color: var(--text-dim) !important; }
+.text-danger { color: var(--tg-red) !important; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+/* ==================== DİNLİYİCİ HUD BİLDİRİMİ ==================== */
+.song-hud {
+    position: fixed;
+    bottom: 35px;
+    right: 35px;
+    background: #181818;
+    border: 1px solid var(--border-main);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 20px rgba(54, 255, 159, 0.2);
+    border-radius: 12px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 99999;
+    animation: slideInHUD 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    max-width: 380px;
+    pointer-events: none;
+}
+
+@keyframes slideInHUD {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hud-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    background: rgba(54, 255, 159, 0.15);
+    border: 1px solid var(--tg-mint);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tg-mint);
+    font-size: 1.1rem;
+    overflow: hidden;
+}
+
+.hud-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.hud-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.hud-station {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--tg-mint);
+}
+
+.hud-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==================== ANA PANEL CONTAINER ==================== */
+.tg-main-container {
+    width: 980px;
+    max-width: 95vw;
+    height: 670px;
+    max-height: 92vh;
+    background: var(--bg-modal);
+    border: 1px solid var(--border-main);
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(54, 255, 159, 0.15), 0 20px 50px rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    padding: 16px 20px 18px 20px;
+    gap: 10px;
+}
+
+/* ==================== HEADER ==================== */
+.tg-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-card);
+}
+
+.tg-title-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.tg-logo-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-card);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.panel-logo-img {
+    width: 22px;
+    height: 22px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.tg-brand-text {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: var(--tg-mint);
+    letter-spacing: 1px;
+}
+
+.tg-sub-brand {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.tg-titles h1 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.tg-titles p {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 1px;
+}
+
+.tg-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tg-badge {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.listener-badge {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-card);
+    color: var(--text-muted);
+}
+
+.air-badge.off-air {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-card);
+    color: var(--text-dim);
+}
+
+.air-badge.off-air .air-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-dim);
+}
+
+.air-badge.on-air {
+    background: rgba(213, 59, 59, 0.2);
+    border: 1px solid var(--tg-red);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(213, 59, 59, 0.4);
+}
+
+.air-badge.on-air .air-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--tg-red);
+    box-shadow: 0 0 6px var(--tg-red);
+    animation: blinkAir 1s infinite alternate;
+}
+
+@keyframes blinkAir {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+.btn-tg-close {
+    width: 30px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-tg-close:hover {
+    background: rgba(213, 59, 59, 0.2);
+    border-color: var(--tg-red);
+    color: #fff;
+}
+
+/* ==================== TAB NAVIGATION ==================== */
+.tg-nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #101010;
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid var(--border-card);
+}
+
+.tg-tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 10px;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.tg-tab-btn i {
+    font-size: 0.8rem;
+}
+
+.tg-tab-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.tg-tab-btn.active {
+    background: var(--bg-card);
+    color: var(--tg-mint);
+    border: 1px solid var(--border-main);
+    box-shadow: 0 0 10px rgba(54, 255, 159, 0.15);
+}
+
+.tab-badge {
+    background: var(--tg-red);
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+}
+
+.tab-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--tg-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--tg-cyan);
+    animation: blinkAir 1s infinite alternate;
+}
+
+/* ==================== TAB CONTENT WRAPPERS ==================== */
+.tg-tab-content {
+    flex: 1;
+    display: none;
+    overflow: hidden;
+}
+
+.tg-tab-content.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.tg-tab-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.tg-pane-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-card);
+    padding-bottom: 8px;
+}
+
+.tg-pane-header h2 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tg-pane-desc {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+}
+
+.tg-pane-desc code {
+    background: rgba(54, 255, 159, 0.1);
+    color: var(--tg-mint);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+}
+
+/* ==================== TAB 1: BODY GRID (STÜDYO) ==================== */
+.tg-body-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.tg-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* ==================== CARDS ==================== */
+.tg-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tg-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+/* ==================== NOW PLAYING ==================== */
+.now-playing-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-card-inner);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+
+.np-icon-box {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    background: #181818;
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tg-mint);
+    font-size: 1.1rem;
+}
+
+.np-icon-box.spinning i {
+    animation: spinVinyl 3s linear infinite;
+}
+
+@keyframes spinVinyl {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.np-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.np-info h3 {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.np-info span {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+}
+
+.np-progress-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.time-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    min-width: 32px;
+}
+
+.progress-bar-track {
+    flex: 1;
+    height: 4px;
+    background: #282828;
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--tg-mint), var(--tg-cyan));
+    border-radius: 2px;
+    transition: width 0.3s linear;
+}
+
+.np-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-round {
+    width: 32px;
+    height: 32px;
+    background: var(--bg-button);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    color: var(--text-main);
+    font-size: 0.78rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.btn-round:hover {
+    background: var(--bg-button-hover);
+    color: #fff;
+}
+
+.btn-round.play-btn {
+    width: 38px;
+    height: 38px;
+    background: var(--tg-mint);
+    border-color: var(--tg-mint);
+    color: #000000;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(54, 255, 159, 0.35);
+}
+
+.btn-round.play-btn:hover {
+    background: var(--tg-mint-hover);
+    transform: scale(1.04);
+}
+
+/* ==================== SETTINGS ==================== */
+.setting-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.setting-labels,
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.setting-val {
+    font-weight: 700;
+}
+
+.tg-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: #282828;
+    outline: none;
+}
+
+.tg-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--tg-mint);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--tg-mint);
+}
+
+.tg-tag-active {
+    font-size: 0.62rem;
+    font-weight: 700;
+    background: rgba(54, 255, 159, 0.15);
+    border: 1px solid var(--tg-mint);
+    color: var(--tg-mint);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* ==================== BROADCAST & MIC ==================== */
+.broadcast-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.btn-tg-action {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-broadcast-live.go-live {
+    background: var(--tg-mint);
+    color: #000000;
+    box-shadow: 0 0 15px rgba(54, 255, 159, 0.3);
+}
+
+.btn-broadcast-live.go-live:hover {
+    background: var(--tg-mint-hover);
+}
+
+.btn-broadcast-live.stop-live {
+    background: rgba(213, 59, 59, 0.2);
+    border: 1px solid var(--tg-red);
+    color: #fff;
+}
+
+.mic-buttons-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 6px;
+}
+
+.btn-tg-mic {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-card);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.btn-tg-mic.mic-off {
+    background: var(--bg-button);
+    color: var(--text-muted);
+}
+
+.btn-tg-mic.mic-off:hover {
+    background: var(--bg-button-hover);
+    color: #fff;
+}
+
+.btn-tg-mic.mic-on {
+    background: rgba(54, 255, 159, 0.2);
+    border-color: var(--tg-mint);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(54, 255, 159, 0.3);
+}
+
+.btn-tg-mic.mic-on i {
+    color: var(--tg-mint);
+}
+
+.btn-tg-ptt {
+    background: var(--bg-button);
+    border: 1px solid var(--border-card);
+    border-radius: 6px;
+    color: var(--text-main);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+}
+
+.btn-tg-ptt:hover {
+    background: var(--bg-button-hover);
+    color: #fff;
+}
+
+.btn-tg-ptt:active,
+.btn-tg-ptt.active {
+    background: var(--tg-mint);
+    border-color: var(--tg-mint);
+    color: #000000;
+}
+
+/* VU Meter */
+.tg-vu-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-card-inner);
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+.vu-title {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--text-dim);
+}
+
+.vu-bars {
+    display: flex;
+    gap: 3px;
+}
+
+.vb {
+    width: 5px;
+    height: 9px;
+    border-radius: 1px;
+    opacity: 0.2;
+}
+
+.vb.g { background: var(--tg-mint); }
+.vb.c { background: var(--tg-cyan); }
+.vb.y { background: var(--tg-yellow); }
+.vb.r { background: var(--tg-red); }
+
+.tg-vu-box.active .vb {
+    animation: vuBounce 0.4s ease-in-out infinite alternate;
+}
+
+.tg-vu-box.active .vb:nth-child(1) { opacity: 1; animation-delay: 0.05s; }
+.tg-vu-box.active .vb:nth-child(2) { opacity: 1; animation-delay: 0.1s; }
+.tg-vu-box.active .vb:nth-child(3) { opacity: 1; animation-delay: 0.02s; }
+.tg-vu-box.active .vb:nth-child(4) { opacity: 0.9; animation-delay: 0.15s; }
+.tg-vu-box.active .vb:nth-child(5) { opacity: 0.9; animation-delay: 0.08s; }
+.tg-vu-box.active .vb:nth-child(6) { opacity: 0.8; animation-delay: 0.2s; }
+.tg-vu-box.active .vb:nth-child(7) { opacity: 0.7; animation-delay: 0.12s; }
+.tg-vu-box.active .vb:nth-child(8) { opacity: 0.6; animation-delay: 0.25s; }
+.tg-vu-box.active .vb:nth-child(9) { opacity: 0.4; animation-delay: 0.18s; }
+.tg-vu-box.active .vb:nth-child(10) { opacity: 0.3; animation-delay: 0.3s; }
+
+@keyframes vuBounce {
+    0% { transform: scaleY(0.4); }
+    100% { transform: scaleY(1.2); }
+}
+
+/* ==================== QUEUE ==================== */
+.btn-text-danger {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.btn-text-danger:hover {
+    color: var(--tg-red);
+}
+
+.tg-add-track-box {
+    display: flex;
+    gap: 6px;
+}
+
+.tg-add-track-box input {
+    flex: 1;
+    background: var(--bg-input);
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    padding: 5px 8px;
+    color: #fff;
+    font-size: 0.76rem;
+}
+
+.btn-tg-small {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+}
+
+.btn-tg-small.btn-mint {
+    background: var(--tg-mint);
+    color: #000000;
+}
+
+.btn-tg-small.btn-mint:hover {
+    background: var(--tg-mint-hover);
+}
+
+.btn-tg-small.btn-dark {
+    background: var(--bg-button);
+    border: 1px solid var(--border-card);
+    color: var(--text-main);
+}
+
+.btn-tg-small.btn-dark:hover {
+    background: var(--bg-button-hover);
+    color: #fff;
+}
+
+.btn-tg-small.btn-danger {
+    background: rgba(213, 59, 59, 0.2);
+    border: 1px solid var(--tg-red);
+    color: #fff;
+}
+
+.btn-tg-small.btn-danger:hover {
+    background: var(--tg-red);
+}
+
+.tg-queue-scroll {
+    max-height: 100px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tg-empty-queue, .tg-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    gap: 6px;
+    padding: 20px;
+    font-size: 0.76rem;
+    text-align: center;
+}
+
+.tg-empty-queue i, .tg-empty-state i {
+    font-size: 1.6rem;
+    opacity: 0.3;
+}
+
+.queue-item {
+    background: var(--bg-card-inner);
+    border: 1px solid var(--border-card);
+    border-radius: 6px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.queue-item-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.queue-index {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--tg-mint);
+    min-width: 14px;
+}
+
+.queue-name {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.queue-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-q-action {
+    background: var(--bg-button);
+    border: 1px solid var(--border-card);
+    border-radius: 4px;
+    color: var(--text-muted);
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.68rem;
+}
+
+.btn-q-action:hover {
+    color: #fff;
+    border-color: var(--tg-mint);
+}
+
+/* ==================== SOUNDBOARD ==================== */
+.tg-soundboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.tg-sfx-btn {
+    background: var(--bg-button);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: var(--text-main);
+}
+
+.tg-sfx-btn i {
+    font-size: 1rem;
+    color: var(--text-muted);
+    transition: color 0.15s;
+}
+
+.tg-sfx-btn span {
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.tg-sfx-btn:hover {
+    background: #2a2a2a;
+    border-color: var(--tg-mint);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.tg-sfx-btn:hover i {
+    color: var(--tg-mint);
+}
+
+.tg-sfx-btn:active {
+    transform: scale(0.96);
+    background: rgba(54, 255, 159, 0.2);
+}
+
+/* ==================== CO-HOSTS ==================== */
+.tg-host-input-row {
+    display: flex;
+    gap: 6px;
+}
+
+.tg-host-input-row input {
+    flex: 1;
+    background: var(--bg-input);
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    padding: 5px 8px;
+    color: #fff;
+    font-size: 0.76rem;
+}
+
+.tg-hosts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tg-host-row {
+    background: var(--bg-card-inner);
+    border: 1px solid var(--border-card);
+    border-radius: 6px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.host-name {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.host-pill {
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.host-pill.owner {
+    background: rgba(255, 221, 85, 0.15);
+    border: 1px solid var(--tg-yellow);
+    color: var(--tg-yellow);
+}
+
+.host-pill.cohost {
+    background: rgba(54, 255, 159, 0.15);
+    border: 1px solid var(--tg-mint);
+    color: var(--tg-mint);
+}
+
+/* ==================== TAB 2: REQUESTS STYLES ==================== */
+.tg-requests-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+.tg-request-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.tg-request-card:hover {
+    border-color: var(--tg-mint);
+    background: #202020;
+}
+
+.request-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+}
+
+.request-header-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.request-sender {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--tg-mint);
+}
+
+.request-time {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+}
+
+.request-url-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.request-note {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-style: italic;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border-left: 2px solid var(--tg-cyan);
+}
+
+.request-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ==================== TAB 3: LIVE GUEST STYLES ==================== */
+.tg-guest-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tg-guest-input-box {
+    display: flex;
+    gap: 8px;
+}
+
+.tg-guest-input-box input {
+    flex: 1;
+    background: var(--bg-input);
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #fff;
+    font-size: 0.8rem;
+}
+
+.tg-guest-status-card {
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guest-offline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    gap: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.guest-offline i {
+    font-size: 2rem;
+    opacity: 0.4;
+}
+
+.guest-offline p {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.guest-offline span {
+    font-size: 0.72rem;
+}
+
+.guest-online {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 10px 14px;
+}
+
+.guest-avatar-box {
+    width: 54px;
+    height: 54px;
+    background: rgba(54, 242, 255, 0.15);
+    border: 2px solid var(--tg-cyan);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tg-cyan);
+    font-size: 1.4rem;
+    position: relative;
+}
+
+.guest-pulse {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--tg-cyan);
+    animation: pulseRing 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulseRing {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.3); opacity: 0; }
+    100% { transform: scale(0.95); opacity: 0; }
+}
+
+.guest-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.guest-tag {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--tg-cyan);
+    letter-spacing: 0.5px;
+}
+
+.guest-info h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.guest-info p {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* ==================== TAB 4: PLAYLISTS STYLES ==================== */
+.tg-playlist-create-row {
+    display: flex;
+    gap: 8px;
+}
+
+.tg-playlist-create-row input {
+    flex: 1;
+    background: var(--bg-input);
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: #fff;
+    font-size: 0.76rem;
+}
+
+.tg-playlist-manager-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 12px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.tg-playlist-col {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.col-title {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tg-playlists-scroll {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pl-card {
+    background: var(--bg-card-inner);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.pl-card:hover {
+    border-color: var(--tg-yellow);
+    background: #181818;
+}
+
+.pl-card.active {
+    border-color: var(--tg-yellow);
+    background: rgba(255, 221, 85, 0.08);
+}
+
+.pl-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.pl-card-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pl-card-count {
+    font-size: 0.68rem;
+    color: var(--tg-yellow);
+    font-weight: 600;
+}
+
+.pl-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tg-playlist-add-track-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 6px;
+    background: var(--bg-card-inner);
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid var(--border-card);
+}
+
+.tg-playlist-add-track-box input {
+    background: var(--bg-input);
+    border: 1px solid var(--border-input);
+    border-radius: 4px;
+    padding: 5px 8px;
+    color: #fff;
+    font-size: 0.72rem;
+}
+
+.tg-playlist-tracks-scroll {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pl-track-item {
+    background: var(--bg-card-inner);
+    border: 1px solid var(--border-card);
+    border-radius: 6px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.pl-track-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.pl-track-title {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==================== TAB 5: ADS STYLES ==================== */
+.tg-ad-form-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr 1.8fr auto;
+    gap: 8px;
+    align-items: center;
+}
+
+.tg-ad-form-grid input {
+    background: var(--bg-input);
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: #fff;
+    font-size: 0.74rem;
+}
+
+.tg-ads-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.ad-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.2s ease;
+}
+
+.ad-card:hover {
+    border-color: var(--tg-mint);
+    background: #202020;
+}
+
+.ad-card-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+}
+
+.ad-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    background: rgba(54, 255, 159, 0.15);
+    border: 1px solid var(--tg-mint);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tg-mint);
+    font-size: 1.1rem;
+}
+
+.ad-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.ad-info h3 {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ad-info p {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==================== TAB 6: SETTINGS & LOGO STYLES ==================== */
+.tg-settings-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tg-logo-input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.tg-logo-input-row input {
+    flex: 1;
+    background: var(--bg-input);
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #fff;
+    font-size: 0.8rem;
+}
+
+.tg-logo-preview-box {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.preview-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.preview-logo-wrapper {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    border: 1px solid var(--border-main);
+    background: #111;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-logo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

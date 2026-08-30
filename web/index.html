@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QBox Radio Studio - NexuS Edition</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Gizli Oynatıcı Container (Ekranda Asla Görünmez) -->
+    <div id="hidden-player-container" style="position: fixed !important; left: -99999px !important; top: -99999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; visibility: hidden !important; overflow: hidden !important;">
+        <div id="yt-player"></div>
+        <audio id="html5-audio" preload="auto"></audio>
+    </div>
+
+    <!-- Dinleyici HUD Toast Bildirimi -->
+    <div id="song-hud" class="song-hud hidden">
+        <div class="hud-icon" id="hud-icon-box">
+            <i class="fa-solid fa-radio" id="hud-default-icon"></i>
+            <img id="hud-custom-logo" class="hud-logo-img hidden" src="" alt="Logo">
+        </div>
+        <div class="hud-content">
+            <span class="hud-station" id="hud-station-name">Los Santos FM • 104.5 MHz</span>
+            <span class="hud-title" id="hud-song-title">Canlı Yayın Akışı</span>
+        </div>
+    </div>
+
+    <!-- NexuS Stili Ana DJ Paneli Container -->
+    <div id="dj-panel" class="tg-main-container hidden">
+        
+        <!-- Üst Başlık (Header) -->
+        <div class="tg-header">
+            <div class="tg-title-box">
+                <div class="tg-logo-pill" id="panel-logo-container">
+                    <img id="panel-station-logo-img" class="panel-logo-img hidden" src="" alt="Station Logo">
+                    <span class="tg-brand-text" id="panel-brand-text">D3XL</span>
+                    <span class="tg-sub-brand">RADIO</span>
+                </div>
+                <div class="tg-titles">
+                    <h1 id="panel-station-name">LOS SANTOS RADIO</h1>
+                    <p id="panel-station-freq-sub">CONTROL THE MUSIC, BROADCAST AND JINGLES • 104.5 MHz</p>
+                </div>
+            </div>
+            
+            <div class="tg-header-actions">
+                <div class="tg-badge listener-badge">
+                    <i class="fa-solid fa-headphones text-mint"></i>
+                    <span id="panel-listener-count">0</span> Dinleyici
+                </div>
+                <div id="on-air-badge" class="tg-badge air-badge off-air">
+                    <span class="air-dot"></span>
+                    <span class="air-text">OFF AIR</span>
+                </div>
+                <button id="btn-close-panel" class="btn-tg-close" title="Kapat (ESC)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB NAVIGATION BAR -->
+        <div class="tg-nav-tabs">
+            <button class="tg-tab-btn active" data-tab="tab-studio">
+                <i class="fa-solid fa-sliders"></i> STÜDYO & MÜZİK
+            </button>
+            <button class="tg-tab-btn" data-tab="tab-requests">
+                <i class="fa-solid fa-envelope-open-text"></i> İSTEKLER 
+                <span class="tab-badge" id="badge-requests-count">0</span>
+            </button>
+            <button class="tg-tab-btn" data-tab="tab-guest">
+                <i class="fa-solid fa-phone-volume"></i> CANLI KONUK
+                <span class="tab-dot hidden" id="dot-guest-active"></span>
+            </button>
+            <button class="tg-tab-btn" data-tab="tab-playlists">
+                <i class="fa-solid fa-folder-closed"></i> ÇALMA LİSTELERİ
+            </button>
+            <button class="tg-tab-btn" data-tab="tab-ads">
+                <i class="fa-solid fa-bullhorn"></i> REKLAMLAR
+            </button>
+            <button class="tg-tab-btn" data-tab="tab-settings">
+                <i class="fa-solid fa-gear"></i> LOGO & AYARLAR
+            </button>
+        </div>
+
+        <!-- ==================== TAB 1: STÜDYO & MÜZİK ==================== -->
+        <div id="tab-studio" class="tg-tab-content active">
+            <div class="tg-body-grid">
+                
+                <!-- SOL KOLON -->
+                <div class="tg-col">
+                    
+                    <!-- NOW PLAYING KARTI -->
+                    <div class="tg-card">
+                        <div class="tg-card-header">
+                            <i class="fa-solid fa-music text-mint"></i>
+                            <span>NOW PLAYING</span>
+                        </div>
+
+                        <div class="now-playing-box">
+                            <div class="np-icon-box" id="vinyl-disc">
+                                <i class="fa-solid fa-compact-disc"></i>
+                            </div>
+                            <div class="np-info">
+                                <h3 id="current-track-title">Henüz Parça Seçilmedi</h3>
+                                <span id="current-track-artist">Canlı Yayın Akışı</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="np-progress-section">
+                            <span id="track-current-time" class="time-label">00:00</span>
+                            <div class="progress-bar-track" id="progress-bar-container">
+                                <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
+                            </div>
+                            <span id="track-duration" class="time-label">00:00</span>
+                        </div>
+
+                        <!-- Player Kontrolleri -->
+                        <div class="np-controls">
+                            <button id="btn-stop-track" class="btn-round" title="Durdur">
+                                <i class="fa-solid fa-stop"></i>
+                            </button>
+                            <button id="btn-play-pause" class="btn-round play-btn" title="Oynat / Duraklat">
+                                <i class="fa-solid fa-play" id="play-pause-icon"></i>
+                            </button>
+                            <button id="btn-next-track" class="btn-round" title="Sıradakine Geç">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SETTINGS & SES KARTI -->
+                    <div class="tg-card">
+                        <div class="tg-card-header">
+                            <i class="fa-solid fa-sliders text-mint"></i>
+                            <span>SETTINGS & MİKSER</span>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-labels">
+                                <span><i class="fa-solid fa-volume-high text-dim"></i> Müzik Yayını Sesi</span>
+                                <span id="music-vol-val" class="setting-val text-mint">80%</span>
+                            </div>
+                            <input type="range" id="music-vol-slider" min="0" max="100" value="80" class="tg-slider">
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-row">
+                                <span><i class="fa-solid fa-microphone-lines text-dim"></i> Radio Ducking (Otomatik Kısma)</span>
+                                <span class="tg-tag-active">AKTİF (%25)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CANLI YAYIN & STÜDYO MİKROFON KARTI -->
+                    <div class="tg-card">
+                        <div class="tg-card-header">
+                            <i class="fa-solid fa-tower-broadcast text-mint"></i>
+                            <span>CANLI YAYIN & STÜDYO MİKROFONU</span>
+                        </div>
+
+                        <div class="broadcast-controls">
+                            <button id="btn-toggle-broadcast" class="btn-tg-action btn-broadcast-live">
+                                <i class="fa-solid fa-satellite-dish"></i>
+                                <span id="broadcast-btn-text">CANLI YAYINA GEÇ</span>
+                            </button>
+
+                            <div class="mic-buttons-row">
+                                <button id="btn-studio-mic-toggle" class="btn-tg-mic mic-off">
+                                    <i class="fa-solid fa-microphone-slash" id="studio-mic-icon"></i>
+                                    <span id="studio-mic-title">MİKROFON KAPALI</span>
+                                </button>
+
+                                <button id="btn-studio-mic-ptt" class="btn-tg-ptt">
+                                    <i class="fa-solid fa-hand"></i>
+                                    <span>BAS-KONUŞ</span>
+                                </button>
+                            </div>
+
+                            <!-- VU Metre -->
+                            <div class="tg-vu-box" id="vu-meter-box">
+                                <span class="vu-title">MIC LEVEL</span>
+                                <div class="vu-bars" id="vu-bars">
+                                    <div class="vb g"></div><div class="vb g"></div><div class="vb g"></div>
+                                    <div class="vb g"></div><div class="vb g"></div><div class="vb c"></div>
+                                    <div class="vb c"></div><div class="vb y"></div><div class="vb y"></div>
+                                    <div class="vb r"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SAĞ KOLON -->
+                <div class="tg-col">
+                    
+                    <!-- ŞARKI KUYRUĞU KARTI -->
+                    <div class="tg-card">
+                        <div class="tg-card-header flex-between">
+                            <div>
+                                <i class="fa-solid fa-list-ul text-mint"></i>
+                                <span>QUEUE (<span id="queue-count">0</span>)</span>
+                            </div>
+                            <button id="btn-clear-queue" class="btn-text-danger">
+                                <i class="fa-solid fa-trash-can"></i> Temizle
+                            </button>
+                        </div>
+
+                        <div class="tg-add-track-box">
+                            <input type="text" id="track-url-input" placeholder="YouTube linki veya MP3 URL..." autocomplete="off">
+                            <button id="btn-play-now" class="btn-tg-small btn-mint" title="Hemen Çal">
+                                <i class="fa-solid fa-play"></i> Çal
+                            </button>
+                            <button id="btn-add-queue" class="btn-tg-small btn-dark" title="Sıraya Ekle">
+                                <i class="fa-solid fa-plus"></i> Ekle
+                            </button>
+                        </div>
+
+                        <div class="tg-queue-scroll" id="queue-list-container">
+                            <div class="tg-empty-queue">
+                                <i class="fa-solid fa-music"></i>
+                                <p>Kuyrukta parça bulunmuyor</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SOUNDBOARD KARTI -->
+                    <div class="tg-card">
+                        <div class="tg-card-header">
+                            <i class="fa-solid fa-bolt text-mint"></i>
+                            <span>SOUNDBOARD & JINGLES</span>
+                        </div>
+
+                        <div class="tg-soundboard-grid">
+                            <button class="tg-sfx-btn" data-sfx="airhorn">
+                                <i class="fa-solid fa-bullhorn"></i>
+                                <span>Airhorn</span>
+                            </button>
+                            <button class="tg-sfx-btn" data-sfx="applause">
+                                <i class="fa-solid fa-hands-clapping"></i>
+                                <span>Cheer</span>
+                            </button>
+                            <button class="tg-sfx-btn" data-sfx="scratch">
+                                <i class="fa-solid fa-compact-disc"></i>
+                                <span>Scratch</span>
+                            </button>
+                            <button class="tg-sfx-btn" data-sfx="bassdrop">
+                                <i class="fa-solid fa-bomb"></i>
+                                <span>Explosion</span>
+                            </button>
+                            <button class="tg-sfx-btn" data-sfx="radiojingle">
+                                <i class="fa-solid fa-radio"></i>
+                                <span>Radio Jingle</span>
+                            </button>
+                            <button class="tg-sfx-btn" data-sfx="whoosh">
+                                <i class="fa-solid fa-wind"></i>
+                                <span>Whoosh</span>
+                            </button>
+                            <button class="tg-sfx-btn" data-sfx="buzzer">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <span>Buzzer</span>
+                            </button>
+                            <button class="tg-sfx-btn" data-sfx="drumroll">
+                                <i class="fa-solid fa-drum"></i>
+                                <span>Drumroll</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CO-HOST & STÜDYO KARTI -->
+                    <div class="tg-card">
+                        <div class="tg-card-header">
+                            <i class="fa-solid fa-users text-mint"></i>
+                            <span>CO-HOSTS & STÜDYO</span>
+                        </div>
+
+                        <div class="tg-host-input-row">
+                            <input type="number" id="host-player-id" placeholder="Oyuncu ID...">
+                            <button id="btn-add-host" class="btn-tg-small btn-mint">
+                                <i class="fa-solid fa-plus"></i> Host Ekle
+                            </button>
+                        </div>
+
+                        <div class="tg-hosts-list" id="hosts-list-container">
+                            <div class="tg-host-row">
+                                <span class="host-name" id="station-owner-name"><i class="fa-solid fa-crown text-yellow"></i> İstasyon Sahibi</span>
+                                <span class="host-pill owner">Sahip</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== TAB 2: DİNLİYİCİ İSTEKLERİ ==================== -->
+        <div id="tab-requests" class="tg-tab-content">
+            <div class="tg-tab-pane">
+                <div class="tg-pane-header">
+                    <div>
+                        <h2><i class="fa-solid fa-envelope-open-text text-mint"></i> Dinleyici İstekleri & Anonslar</h2>
+                        <p class="tg-pane-desc">Dinleyiciler araçta <code>/istek [Link] [Mesaj]</code> yazarak istek gönderebilir.</p>
+                    </div>
+                    <button id="btn-clear-all-requests" class="btn-text-danger">
+                        <i class="fa-solid fa-trash-can"></i> Tümünü Temizle
+                    </button>
+                </div>
+
+                <div class="tg-requests-grid" id="requests-list-container">
+                    <div class="tg-empty-state">
+                        <i class="fa-solid fa-inbox"></i>
+                        <p>Henüz bekleyen istek parça bulunmuyor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 3: CANLI KONUK / CALLER ==================== -->
+        <div id="tab-guest" class="tg-tab-content">
+            <div class="tg-tab-pane">
+                <div class="tg-pane-header">
+                    <div>
+                        <h2><i class="fa-solid fa-phone-volume text-cyan"></i> Canlı Konuk & Telefon Bağlantısı</h2>
+                        <p class="tg-pane-desc">Sunucudaki bir oyuncuyu radyo yayınına telefonla bağlanmış gibi canlı stüdyoya al.</p>
+                    </div>
+                </div>
+
+                <div class="tg-guest-layout">
+                    <!-- Bağlama Kutusu -->
+                    <div class="tg-card">
+                        <div class="tg-card-header">
+                            <i class="fa-solid fa-user-plus text-mint"></i>
+                            <span>YAYINA KONUK BAĞLA</span>
+                        </div>
+                        <div class="tg-guest-input-box">
+                            <input type="number" id="guest-player-id" placeholder="Oyuncunun Sunucu ID'si (Örn: 14)...">
+                            <button id="btn-connect-guest" class="btn-tg-small btn-mint">
+                                <i class="fa-solid fa-phone"></i> Yayına Bağla
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Aktif Konuk Durum Kartı -->
+                    <div class="tg-card tg-guest-status-card" id="guest-status-box">
+                        <div class="guest-offline" id="guest-offline-view">
+                            <i class="fa-solid fa-phone-slash"></i>
+                            <p>Şu anda canlı yayına bağlı bir konuk yok</p>
+                            <span>Yukarıdan bir oyuncu ID'si girerek yayına bağlayabilirsin.</span>
+                        </div>
+
+                        <div class="guest-online hidden" id="guest-online-view">
+                            <div class="guest-avatar-box">
+                                <i class="fa-solid fa-headset"></i>
+                                <span class="guest-pulse"></span>
+                            </div>
+                            <div class="guest-info">
+                                <span class="guest-tag">CANLI KONUK • ON AIR</span>
+                                <h3 id="guest-player-name">Ahmet Yılmaz (ID: 14)</h3>
+                                <p>Mikrofonu tüm araç radyolarına açık ve canlı yayında!</p>
+                            </div>
+                            <button id="btn-disconnect-guest" class="btn-tg-small btn-danger">
+                                <i class="fa-solid fa-phone-slash"></i> Bağlantıyı Kes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 4: ÇALMA LİSTELERİ YÖNETİCİSİ ==================== -->
+        <div id="tab-playlists" class="tg-tab-content">
+            <div class="tg-tab-pane">
+                <div class="tg-pane-header">
+                    <div>
+                        <h2><i class="fa-solid fa-folder-closed text-yellow"></i> Özel Çalma Listeleri Yöneticisi</h2>
+                        <p class="tg-pane-desc">Kendi çalma listelerini oluştur, istediğin şarkıları ekle ve tek tıkla yayına aktar.</p>
+                    </div>
+                </div>
+
+                <!-- Yeni Liste Oluşturma Kutusu -->
+                <div class="tg-card">
+                    <div class="tg-card-header">
+                        <i class="fa-solid fa-plus text-mint"></i>
+                        <span>YENİ ÇALMA LİSTESİ OLUŞTUR</span>
+                    </div>
+                    <div class="tg-playlist-create-row">
+                        <input type="text" id="input-playlist-name" placeholder="Çalma Listesi Adı (Örn: Gece Karışık, Türkçe Rap, Club Sets)...">
+                        <button id="btn-create-playlist" class="btn-tg-small btn-mint">
+                            <i class="fa-solid fa-folder-plus"></i> Liste Oluştur
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Çalma Listeleri & Şarkı Yönetim Alanı (2 Kolon) -->
+                <div class="tg-playlist-manager-grid">
+                    
+                    <!-- Sol Kolon: Listelerin Kartları -->
+                    <div class="tg-playlist-col">
+                        <span class="col-title"><i class="fa-solid fa-list text-dim"></i> Çalma Listelerim</span>
+                        <div class="tg-playlists-scroll" id="playlists-list-container">
+                            <!-- Dinamik Liste Kartları -->
+                        </div>
+                    </div>
+
+                    <!-- Sağ Kolon: Seçili Listenin İçeriği ve Şarkı Ekleme -->
+                    <div class="tg-playlist-col">
+                        <div class="flex-between">
+                            <span class="col-title" id="selected-playlist-title"><i class="fa-solid fa-music text-dim"></i> Liste İçeriği (Bir liste seçin)</span>
+                            <button id="btn-load-selected-playlist" class="btn-tg-small btn-mint hidden">
+                                <i class="fa-solid fa-play"></i> Tümünü Sıraya Yükle
+                            </button>
+                        </div>
+                        
+                        <!-- Şarkı Ekleme Formu -->
+                        <div class="tg-playlist-add-track-box hidden" id="playlist-add-track-box">
+                            <input type="text" id="input-pl-track-title" placeholder="Şarkı İsmi (Örn: Ezhel - Geceler)...">
+                            <input type="text" id="input-pl-track-url" placeholder="YouTube Linki...">
+                            <button id="btn-add-track-to-playlist" class="btn-tg-small btn-mint">
+                                <i class="fa-solid fa-plus"></i> Şarkıyı Listeye Ekle
+                            </button>
+                        </div>
+
+                        <!-- Seçili Listenin Şarkıları -->
+                        <div class="tg-playlist-tracks-scroll" id="playlist-tracks-container">
+                            <div class="tg-empty-state">
+                                <i class="fa-solid fa-hand-pointer"></i>
+                                <p>Soldaki listelerden birine tıklayarak şarkılarını görüntüleyin ve yönetin.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 5: REKLAMLAR ==================== -->
+        <div id="tab-ads" class="tg-tab-content">
+            <div class="tg-tab-pane">
+                <div class="tg-pane-header">
+                    <div>
+                        <h2><i class="fa-solid fa-rectangle-ad text-mint"></i> Şehir İçi Reklam Kuşağı & Sponsorluklar</h2>
+                        <p class="tg-pane-desc">Şehirdeki işletmelerin sesli reklam jingle'larını tek tıkla araç radyolarında yayınla.</p>
+                    </div>
+                </div>
+
+                <!-- Yeni Reklam Ekleme Alanı -->
+                <div class="tg-card">
+                    <div class="tg-card-header">
+                        <i class="fa-solid fa-plus text-mint"></i>
+                        <span>YENİ SPONSOR REKLAMI OLUŞTUR</span>
+                    </div>
+                    <div class="tg-ad-form-grid">
+                        <input type="text" id="input-ad-sponsor" placeholder="Sponsor / İşletme Adı (Örn: Benny's Mekanik)">
+                        <input type="text" id="input-ad-tagline" placeholder="Reklam Sloganı (Örn: Şehrin En İyi Atölyesi)">
+                        <input type="text" id="input-ad-url" placeholder="YouTube / MP3 Ses Linki (Opsiyonel - Boşsa dahili FM jingle çalar)">
+                        <button id="btn-create-ad" class="btn-tg-small btn-mint">
+                            <i class="fa-solid fa-floppy-disk"></i> Reklamı Ekle
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tg-ads-grid" id="ads-list-container">
+                    <!-- Dinamik Reklam Kartları -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 6: LOGO & AYARLAR ==================== -->
+        <div id="tab-settings" class="tg-tab-content">
+            <div class="tg-tab-pane">
+                <div class="tg-pane-header">
+                    <div>
+                        <h2><i class="fa-solid fa-gear text-mint"></i> Radyo Logosu & İstasyon Özelleştirme</h2>
+                        <p class="tg-pane-desc">İstasyonuna özel bir logo URL'si tanımla (HUD ve Panelde görünür).</p>
+                    </div>
+                </div>
+
+                <div class="tg-settings-layout">
+                    <div class="tg-card">
+                        <div class="tg-card-header">
+                            <i class="fa-solid fa-image text-mint"></i>
+                            <span>İSTASYON LOGOSU DEĞİŞTİR</span>
+                        </div>
+                        <div class="tg-logo-input-row">
+                            <input type="text" id="input-station-logo-url" placeholder="Görsel URL'si (Discord linki, Imgur, PNG, JPG)...">
+                            <button id="btn-save-station-logo" class="btn-tg-small btn-mint">
+                                <i class="fa-solid fa-floppy-disk"></i> Logoyu Kaydet
+                            </button>
+                        </div>
+
+                        <!-- Önizleme -->
+                        <div class="tg-logo-preview-box">
+                            <span class="preview-label">Canlı Önizleme:</span>
+                            <div class="preview-logo-wrapper">
+                                <img id="preview-logo-img" src="https://cdn-icons-png.flaticon.com/512/3075/3075908.png" alt="Logo Preview">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- YouTube IFrame API & JS -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
