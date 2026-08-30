@@ -7,7 +7,7 @@ Oyuncular kendi radyo frekanslarını kurar, TGIANN stili modern DJ panelinden Y
 
 ## 🌟 Öne Çıkan Özellikler
 
-- 🎨 **TGIANN Stili Modern Dark & Mint UI:** Kömür siyahı (`#151515`) ve Mint Yeşili (`#36FF9F`) şık mağaza teması.
+- 🎨 **Modern Dark & Mint UI:** Kömür siyahı (`#151515`) ve Mint Yeşili (`#36FF9F`) şık mağaza teması.
 - 💌 **Dinleyici İstek Parça & Anons Sistemi:** Dinleyiciler arabada `/istek [YouTube Linki] [Mesaj]` ile istek yollar; DJ tek tıkla `[Sıraya Al]`, `[Çal]` veya `[Reddet]` yapabilir.
 - 📞 **Canlı Yayına Dinleyici / Konuk Bağlama:** DJ, oyuncunun sunucu ID'sini girerek tek tıkla canlı telefon bağlantısı gibi stüdyoya dahil eder; konuğun sesi tüm şehirdeki araç radyolarında duyulur.
 - 📁 **Hazır Çalma Listeleri (Preset Playlists):** Club & EDM, Türkçe Rap, Drift & Phonk ve Late Night gibi hazır veya özel listeler tek tıkla kuyruğa aktarılır.
